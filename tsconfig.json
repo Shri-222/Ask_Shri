@@ -1,0 +1,52 @@
+{
+  "include": [
+    "next-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "src/components/portfolio/**/*.tsx",
+    "src/components/talk-to-shri/**/*.tsx",
+    "src/components/sections/**/*.tsx",
+    "src/components/MagneticButton.tsx",
+    "src/components/Orb.tsx",
+    "src/hooks/**/*.ts",
+    "src/hooks/**/*.tsx",
+    "lib/**/*.ts",
+    "src/lib/**/*.ts",
+    ".next/types/**/*.ts",
+    "eslint.config.js",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", "src/components/ui"],
+  "compilerOptions": {
+    "target": "ES2022",
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    /* Bundler mode */
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": false,
+    "noEmit": true,
+    /* Linting */
+    "skipLibCheck": true,
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "allowJs": true,
+    "incremental": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  }
+}
