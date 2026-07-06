@@ -11,7 +11,7 @@ The assistant uses local markdown knowledge files and the Gemini API through a s
 Add the deployed portfolio link here:
 
 ```text
-
+https://ask-shri.vercel.app/
 ```
 
 ## Features
