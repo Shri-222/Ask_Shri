@@ -1,7 +1,6 @@
-import { motion } from "framer-motion";
 import { Download, Mail } from "lucide-react";
 import type { ReactNode } from "react";
-import { SectionHeader } from "./Projects";
+import { Reveal } from "@/components/motion/Reveal";
 import { MagneticButton } from "@/components/MagneticButton";
 import {
   education,
@@ -11,92 +10,65 @@ import {
   recruiterSummary,
   skillGroups,
 } from "@/lib/shri";
+import { SectionHeader } from "./Projects";
 
 export function Resume() {
+  const internship = experience[0];
+
   return (
-    <section id="resume" className="scroll-mt-24 px-5 py-24">
+    <section id="resume" aria-labelledby="resume-title" className="px-5 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeader eyebrow="Background" title="Resume Snapshot" />
-          <MagneticButton variant="ghost" href={profile.resumeUrl}>
-            <Download className="h-4 w-4" /> Download Resume
+          <SectionHeader
+            id="resume-title"
+            eyebrow="Background"
+            title="Resume snapshot"
+            description="A concise on-page view backed by the repository's public PDF."
+          />
+          <MagneticButton href={profile.resumeUrl} download>
+            <Download className="h-4 w-4" /> Download PDF
           </MagneticButton>
         </div>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-[1.35fr_0.9fr]">
-          <ResumeCard title="Professional Summary">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Shreyash Chougale is a Full Stack / MERN and React Native Developer focused on
-              building web, mobile, AI-assisted, and automation-focused applications.
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              <SnapshotStat value="5" label="Featured Projects" />
-              <SnapshotStat value="10+" label="Built Projects" />
-              <SnapshotStat value="8 mo" label="Internship" />
-            </div>
-          </ResumeCard>
-
-          <ResumeCard title="Download Resume">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Download the stable public resume PDF for recruiting and screening.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <MagneticButton variant="ghost" href={profile.resumeUrl} className="px-4 py-2">
-                <Download className="h-4 w-4" />
-                Download PDF
-              </MagneticButton>
-              <MagneticButton
-                variant="ghost"
-                href={`mailto:${profile.email}`}
-                className="px-4 py-2"
-              >
-                <Mail className="h-4 w-4" />
-                Contact
-              </MagneticButton>
-            </div>
-          </ResumeCard>
-        </div>
-
-        <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1fr]">
-          <ResumeCard title="Core Skills">
-            <div className="grid gap-5 sm:grid-cols-3">
-              {skillGroups.map((group) => (
-                <div key={group.label}>
-                  <p className="mb-3 text-xs uppercase tracking-widest text-primary/80">
-                    {group.label}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-border bg-card/40 px-3 py-1.5 text-xs text-foreground/85"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+          <ResumeCard title="Professional summary">
+            <p className="text-sm leading-relaxed text-muted-foreground">{profile.about}</p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <SnapshotStat value="Junior" label="Target level" />
+              <SnapshotStat value="8 months" label="Internship" />
+              <SnapshotStat value={String(projects.length)} label="Verified showcases" />
             </div>
           </ResumeCard>
 
           <ResumeCard title="Experience">
-            <div className="space-y-6">
-              {experience.map((item) => (
-                <div key={item.role} className="relative border-l border-border pl-5">
-                  <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary" />
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="font-display text-base font-semibold">{item.role}</h4>
-                    <span className="text-xs text-muted-foreground">
-                      {item.period} - 8 months internship experience
-                    </span>
-                  </div>
-                  <p className="text-sm text-primary/90">{item.company}</p>
-                  <ul className="mt-3 space-y-2">
-                    {item.highlights.slice(0, 3).map((highlight) => (
-                      <li key={highlight} className="flex gap-2.5 text-sm text-foreground/80">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground/60" />
-                        {highlight}
+            <p className="font-display text-base font-semibold">{internship.role}</p>
+            <p className="mt-1 text-sm text-primary">{internship.company}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {internship.period} - {internship.duration}
+            </p>
+            <ul className="mt-4 space-y-2">
+              {internship.highlights.map((highlight) => (
+                <li key={highlight} className="flex gap-2.5 text-sm text-foreground/80">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          </ResumeCard>
+        </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1fr]">
+          <ResumeCard title="Technical direction">
+            <div className="grid gap-5 sm:grid-cols-3">
+              {skillGroups.map((group) => (
+                <div key={group.label}>
+                  <p className="mb-3 text-xs uppercase tracking-[0.16em] text-primary/80">
+                    {group.label}
+                  </p>
+                  <ul className="space-y-2">
+                    {group.items.map((item) => (
+                      <li key={item} className="text-xs leading-relaxed text-foreground/80">
+                        {item}
                       </li>
                     ))}
                   </ul>
@@ -104,57 +76,58 @@ export function Resume() {
               ))}
             </div>
           </ResumeCard>
-        </div>
 
-        <div className="mt-5 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <ResumeCard title="Featured Projects">
-            <div className="grid gap-4 sm:grid-cols-2">
+          <ResumeCard title="Featured projects">
+            <div className="space-y-4">
               {projects.map((project) => (
                 <div key={project.slug} className="border-l border-border pl-4">
-                  <h4 className="font-display text-sm font-semibold">{project.name}</h4>
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="font-display text-sm font-semibold">{project.name}</h3>
+                    <span className="text-xs text-primary">{project.status}</span>
+                  </div>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    {project.stack.join(", ")}
+                    {project.value}
                   </p>
                 </div>
               ))}
             </div>
           </ResumeCard>
+        </div>
 
+        <div className="mt-5 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
           <ResumeCard title="Education">
-            <div className="space-y-4">
+            <div className="space-y-5">
               {education.map((item) => (
                 <div key={item.degree}>
-                  <h4 className="font-display text-sm font-semibold">{item.degree}</h4>
+                  <h3 className="font-display text-sm font-semibold">{item.degree}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{item.institution}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{item.period}</p>
                 </div>
               ))}
             </div>
           </ResumeCard>
-        </div>
 
-        <div className="mt-5 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <ResumeCard title="Role Fit">
+          <ResumeCard title="Role fit and contact">
             <div className="flex flex-wrap gap-2">
-              {recruiterSummary.recommendedRoles.map((role) => (
+              {recruiterSummary.recommendedRoles.slice(0, 7).map((role) => (
                 <span
                   key={role}
-                  className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-sm text-primary"
+                  className="rounded-full border border-primary/25 bg-primary/8 px-3 py-1.5 text-xs text-primary"
                 >
                   {role}
                 </span>
               ))}
             </div>
-          </ResumeCard>
-
-          <ResumeCard title="Contact CTA">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              For internships, junior developer roles, implementation roles, or project discussion,
-              email Shri directly.
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              {profile.availability}. Contact Shri directly for junior development, implementation,
+              or solutions-oriented opportunities.
             </p>
-            <div className="mt-5">
-              <MagneticButton variant="ghost" href={`mailto:${profile.email}`} className="px-4 py-2">
-                <Mail className="h-4 w-4" />
-                Email Shri
+            <div className="mt-5 flex flex-wrap gap-2">
+              <MagneticButton variant="ghost" href={profile.resumeUrl} download>
+                <Download className="h-4 w-4" /> Resume
+              </MagneticButton>
+              <MagneticButton variant="ghost" href={`mailto:${profile.email}`}>
+                <Mail className="h-4 w-4" /> Email Shri
               </MagneticButton>
             </div>
           </ResumeCard>
@@ -166,24 +139,20 @@ export function Resume() {
 
 function ResumeCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="glass rounded-3xl border border-border p-7 md:p-8"
-    >
-      <h3 className="mb-4 font-display text-lg font-semibold">{title}</h3>
+    <Reveal className="rounded-3xl border border-border bg-card/25 p-7 sm:p-8">
+      <h2 className="mb-4 font-display text-lg font-semibold">{title}</h2>
       {children}
-    </motion.div>
+    </Reveal>
   );
 }
 
 function SnapshotStat({ value, label }: { value: string; label: string }) {
   return (
-    <div>
-      <div className="font-display text-2xl font-bold text-gradient">{value}</div>
-      <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">{label}</div>
+    <div className="rounded-2xl border border-border bg-background/35 p-4">
+      <div className="font-display text-xl font-bold text-gradient">{value}</div>
+      <div className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        {label}
+      </div>
     </div>
   );
 }

@@ -1,15 +1,18 @@
 import { lazy, Suspense, useState } from "react";
 import { PortfolioChat } from "@/components/talk-to-shri/PortfolioChat";
 import type { OrbState } from "@/components/Orb";
+import type { Screen } from "@/lib/types";
 
 const Orb = lazy(() => import("@/components/Orb"));
 
 export function Conversation({
   initialQuestion = null,
   onConsumeInitial,
+  onNavigate,
 }: {
   initialQuestion?: string | null;
   onConsumeInitial?: () => void;
+  onNavigate: (screen: Screen) => void;
 }) {
   const [orbState, setOrbState] = useState<OrbState>("idle");
   const statusText =
@@ -41,15 +44,14 @@ export function Conversation({
           <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
             Ask me anything
           </h2>
-          <p className="mt-2 max-w-md text-sm text-muted-foreground">
-            {statusText}
-          </p>
+          <p className="mt-2 max-w-md text-sm text-muted-foreground">{statusText}</p>
         </div>
 
         <PortfolioChat
           initialQuestion={initialQuestion}
           onConsumeInitial={onConsumeInitial}
           onOrbStateChange={setOrbState}
+          onNavigate={onNavigate}
         />
       </div>
     </section>

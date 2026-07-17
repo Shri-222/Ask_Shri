@@ -179,7 +179,10 @@ function scoreChunk(question: string, chunk: KnowledgeChunk) {
     if (normalizedQuestion.includes(normalizedTerm) && chunk.normalized.includes(normalizedTerm)) {
       score += 8;
     }
-    if (normalizedQuestion.includes(normalizedTerm) && chunk.normalizedSource.includes(normalizedTerm)) {
+    if (
+      normalizedQuestion.includes(normalizedTerm) &&
+      chunk.normalizedSource.includes(normalizedTerm)
+    ) {
       score += 10;
     }
   }

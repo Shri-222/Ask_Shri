@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ type Props = {
   type?: "button" | "submit";
   disabled?: boolean;
   ariaLabel?: string;
+  download?: boolean;
 };
 
 export function MagneticButton({
@@ -22,22 +23,27 @@ export function MagneticButton({
   type = "button",
   disabled,
   ariaLabel,
+  download,
 }: Props) {
+  const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [position, setPosition] = useState({ x: 0, y: 0 });
 
-  const handleMove = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - (rect.left + rect.width / 2);
-    const y = e.clientY - (rect.top + rect.height / 2);
-    setPos({ x: x * 0.25, y: y * 0.25 });
+  const handleMove = (event: React.MouseEvent) => {
+    if (reduceMotion) return;
+    const element = ref.current;
+    if (!element) return;
+
+    const rect = element.getBoundingClientRect();
+    setPosition({
+      x: (event.clientX - (rect.left + rect.width / 2)) * 0.2,
+      y: (event.clientY - (rect.top + rect.height / 2)) * 0.2,
+    });
   };
-  const reset = () => setPos({ x: 0, y: 0 });
 
+  const reset = () => setPosition({ x: 0, y: 0 });
   const base =
-    "relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none select-none";
+    "relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
   const styles =
     variant === "primary"
       ? "text-primary-foreground shadow-elegant"
@@ -47,6 +53,7 @@ export function MagneticButton({
     <>
       {variant === "primary" && (
         <span
+          aria-hidden
           className="absolute inset-0 rounded-full"
           style={{ backgroundImage: "var(--gradient-accent)" }}
         />
@@ -60,15 +67,16 @@ export function MagneticButton({
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={reset}
-      animate={{ x: pos.x, y: pos.y }}
+      animate={reduceMotion ? undefined : { x: position.x, y: position.y }}
       transition={{ type: "spring", stiffness: 220, damping: 18, mass: 0.4 }}
       className="inline-block"
     >
       {href ? (
         <a
           href={href}
+          download={download || undefined}
           target={href.startsWith("http") ? "_blank" : undefined}
-          rel="noreferrer"
+          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
           aria-label={ariaLabel}
           className={cn(base, styles, className)}
         >
